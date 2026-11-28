@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6874739373606201482
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.824
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.936
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 22.814
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8047359
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.40055788
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.39146206
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.19675118
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 53.009
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -51.736
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0.291
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.91199994
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8928
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.38323066
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.07218253
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.9295954
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9861947
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.16545288
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.0011169909
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0066586873
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 19.046
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -0.267
+      objectReference: {fileID: 0}
+    - target: {fileID: -1871676074903521120, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -0.819
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_Name
+      value: OpenAntiqueBook
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 9152710666091894523, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2808669877646572289}
+  m_SourcePrefab: {fileID: 100100000, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+--- !u!1 &6027666610565502427 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
+  m_PrefabInstance: {fileID: 6874739373606201482}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2808669877646572289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027666610565502427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e7b6b417eec84f4faa8c136e08a6d66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireInteraction
+  distanzaInterazione: 3
+  messaggio: Premi X per leggere la ricetta
+  titolo: Luce di Lucciole
+  ricetta: "Per risvegliare il bosco addormentato, raccogli:\n\n  una goccia di Rugiada di Luna, che brilla solo di notte\n  tre Bacche di Ginepro Argentato\n  una Piuma di Gufo Reale\n\nGetta nel calderone, in quest'ordine:\n  1. la Rugiada di Luna\n  2. le Bacche di Ginepro\n  3. la Piuma di Gufo\n\nAttenta ai funghi velenosi: Il bosco ascolta. Procedi con cura.\n"
