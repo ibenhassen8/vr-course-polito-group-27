@@ -9,7 +9,7 @@ Blending a fairytale, mysterious, and slightly eerie tone, the experience altern
 
 ### Group Members
 - Bazan	Stefano
-- Ben hassen	Ines
+- Ben hassen Ines
 - Carlini	Nicolo' 
 - Carolillo	Ivan
 - Restuccia Giuseppe
@@ -51,7 +51,10 @@ This milestone replaces the **A1 blockout** with real, textured modular assets c
 
 ## Asset Sources & Credits
 
-wait...
+- **Cauldron: **  https://skfb.ly/oouzP 
+- **bridge: ** https://skfb.ly/6CCxB
+- ** Tree: **  https://skfb.ly/6WMUp 
+
 ---
 
 ## Technical Notes
