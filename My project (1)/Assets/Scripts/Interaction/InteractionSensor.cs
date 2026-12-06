@@ -13,26 +13,27 @@ public class InteractionSensor : MonoBehaviour
     [SerializeField] LayerMask layers = ~0;
 
     [Header("Input (nuovo Input System)")]
-    [SerializeField] InputAction interactAction = new InputAction("Interact", InputActionType.Button);
+    [Tooltip("Tasto per interagire, es. f, q, r. Si cambia qui senza toccare il codice.")]
+    [SerializeField] string interactKey = "f";
+    InputAction interactAction;
+
+    // Il tasto scelto, in maiuscolo, per i testi a schermo (es. "F").
+    public static string KeyLabel { get; private set; } = "F";
+    // Vero nel fotogramma in cui il giocatore preme il tasto di interazione.
+    public static bool PressedThisFrame => pressedFrame == Time.frameCount;
+    static int pressedFrame = -1;
 
     Interactable current;
     readonly RaycastHit[] hits = new RaycastHit[16];
     GUIStyle promptStyle;
 
-    void Reset()
-    {
-        interactAction = new InputAction("Interact", InputActionType.Button);
-        interactAction.AddBinding("<Keyboard>/e");
-        interactAction.AddBinding("<Mouse>/leftButton");
-    }
-
     void OnEnable()
     {
-        if (interactAction.bindings.Count == 0)
-        {
-            interactAction.AddBinding("<Keyboard>/e");
-            interactAction.AddBinding("<Mouse>/leftButton");
-        }
+        string key = string.IsNullOrWhiteSpace(interactKey) ? "f" : interactKey.Trim().ToLower();
+        KeyLabel = key.ToUpper();
+        interactAction = new InputAction("Interact", InputActionType.Button);
+        interactAction.AddBinding("<Keyboard>/" + key);
+        interactAction.AddBinding("<Mouse>/leftButton");
         interactAction.performed += OnInteract;
         interactAction.Enable();
     }
@@ -46,6 +47,7 @@ public class InteractionSensor : MonoBehaviour
 
     void Update()
     {
+
         var cam = sourceCamera != null ? sourceCamera : Camera.main;
         if (cam == null) { SetCurrent(null); return; }
 
@@ -81,6 +83,7 @@ public class InteractionSensor : MonoBehaviour
 
     void OnInteract(InputAction.CallbackContext _)
     {
+        pressedFrame = Time.frameCount;
         if (current != null && current.CanInteract)
             current.Interact();
     }
@@ -104,6 +107,6 @@ public class InteractionSensor : MonoBehaviour
         GUI.color = Color.white;
 
         if (on)
-            GUI.Label(new Rect(0, cy + 30, Screen.width, 30), "[E]  " + current.Prompt, promptStyle);
+            GUI.Label(new Rect(0, cy + 30, Screen.width, 30), "[" + KeyLabel + "]  " + current.Prompt, promptStyle);
     }
 }

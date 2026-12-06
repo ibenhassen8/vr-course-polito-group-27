@@ -3,7 +3,17 @@ guid: cf565dca5437b446db32a30b962536b6
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BookStand
+    second: {fileID: 2100000, guid: 5feb0788f2c26488cb38570645359498, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BookStandDesign
+    second: {fileID: 2100000, guid: 5feb0788f2c26488cb38570645359498, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -114,7 +114,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
       propertyPath: m_Name
-      value: OpenAntiqueBook
+      value: P_Book
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -127,29 +127,5 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2808669877646572289}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
---- !u!1 &6027666610565502427 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d2ff0a6bb873f4fe6835a3302a1c9db9, type: 3}
-  m_PrefabInstance: {fileID: 6874739373606201482}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2808669877646572289
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6027666610565502427}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e7b6b417eec84f4faa8c136e08a6d66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GrimoireInteraction
-  distanzaInterazione: 3
-  messaggio: Premi X per leggere la ricetta
-  titolo: Luce di Lucciole
-  ricetta: "Per risvegliare il bosco addormentato, raccogli:\n\n  una goccia di Rugiada di Luna, che brilla solo di notte\n  tre Bacche di Ginepro Argentato\n  una Piuma di Gufo Reale\n\nGetta nel calderone, in quest'ordine:\n  1. la Rugiada di Luna\n  2. le Bacche di Ginepro\n  3. la Piuma di Gufo\n\nAttenta ai funghi velenosi: Il bosco ascolta. Procedi con cura.\n"

@@ -121,8 +121,8 @@ public class GrimoireReveal : Interactable
         if (!reading) return;
 
         var kb = Keyboard.current;
-        if (kb != null && Time.frameCount != openedFrame &&
-            (kb.eKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame))
+        bool pressed = InteractionSensor.PressedThisFrame || (kb != null && kb.escapeKey.wasPressedThisFrame);
+        if (Time.frameCount != openedFrame && pressed)
         {
             reading = false;
             return;
@@ -247,6 +247,6 @@ public class GrimoireReveal : Interactable
 
         GUI.Label(new Rect(page.x, page.y + 20, w, 50), recipeTitle, titleStyle);
         GUI.Label(new Rect(page.x + 40, page.y + 90, w - 80, h - 150), recipeText, textStyle);
-        GUI.Label(new Rect(page.x, page.y, w, h - 15), "Premi E per chiudere", hintStyle);
+        GUI.Label(new Rect(page.x, page.y, w, h - 15), "Premi " + InteractionSensor.KeyLabel + " per chiudere", hintStyle);
     }
 }
