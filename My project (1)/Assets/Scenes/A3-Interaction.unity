@@ -175,7 +175,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 784001695}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19fb1a99270144a05bd6024f2727c9cf, type: 3}
+  m_Script: {fileID: 11500000, guid: 391ad3c56dafc45c2af056ba7ff06832, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionSensor
   sourceCamera: {fileID: 0}
@@ -183,32 +183,7 @@ MonoBehaviour:
   layers:
     serializedVersion: 2
     m_Bits: 4294967295
-  interactAction:
-    m_Name: Interact
-    m_Type: 1
-    m_ExpectedControlType: 
-    m_Id: 960bc75e-01e0-432e-8c1a-0e580e911b69
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: a11f4f4c-b003-49e8-b5cb-41aa9a48e874
-      m_Path: <Keyboard>/e
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Interact
-      m_Flags: 0
-    - m_Name: 
-      m_Id: e37f6c32-b4d8-49d3-8bec-be0836283a4a
-      m_Path: <Mouse>/leftButton
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Interact
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
+  interactKey: f
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
