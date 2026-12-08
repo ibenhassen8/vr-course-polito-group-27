@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.05
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.015686275, g: 0.023529412, b: 0.05490196, a: 1}
+  m_AmbientSkyColor: {r: 0.047058824, g: 0.0627451, b: 0.11764706, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -177,7 +177,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -431,7 +431,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -685,7 +685,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -812,7 +812,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -939,7 +939,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -1066,7 +1066,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -1193,7 +1193,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -1443,7 +1443,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -1570,7 +1570,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -1824,7 +1824,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -2078,7 +2078,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 4
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -2147,6 +2147,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1160774323
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1160774325}
+  - component: {fileID: 1160774324}
+  m_Layer: 0
+  m_Name: Light Probe Group (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!220 &1160774324
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160774323}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: 1, y: 1, z: 1}
+  - {x: 1, y: 1, z: -1}
+  - {x: 1, y: -1, z: 1}
+  - {x: 1, y: -1, z: -1}
+  - {x: -1, y: 1, z: 1}
+  - {x: -1, y: 1, z: -1}
+  - {x: -1, y: -1, z: 1}
+  - {x: -1, y: -1, z: -1}
+  m_Dering: 1
+--- !u!4 &1160774325
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160774323}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.57, y: 3.56, z: 8.56}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1234154236
 GameObject:
   m_ObjectHideFlags: 0
@@ -2205,7 +2255,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -2429,8 +2479,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 0.6156863, g: 0.7058824, b: 0.8784314, a: 1}
-  m_Intensity: 0.4
+  m_Color: {r: 0.33333334, g: 0.40784314, b: 0.61960787, a: 1}
+  m_Intensity: 0.6
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -2439,7 +2489,7 @@ Light:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.5
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -2492,13 +2542,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1327143058}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.20338671, y: -0.33391288, z: 0.0740267, w: 0.91741824}
+  m_LocalRotation: {x: 0.39713123, y: -0.30997548, z: 0.14454393, w: 0.8516508}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 25, y: -40, z: 0}
+  m_LocalEulerAnglesHint: {x: 50, y: -40, z: 0}
 --- !u!114 &1327143061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2586,7 +2636,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -2713,7 +2763,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -2840,7 +2890,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -2967,7 +3017,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.49803922, g: 1, b: 0.83137256, a: 1}
-  m_Intensity: 1
+  m_Intensity: 2
   m_Range: 4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -3064,3 +3114,4 @@ SceneRoots:
   - {fileID: 1078617717}
   - {fileID: 640757296}
   - {fileID: 238346768}
+  - {fileID: 1160774325}

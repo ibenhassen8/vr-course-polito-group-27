@@ -62,5 +62,6 @@ public class IngredientGather : Interactable
             color = potionColor,
             source = gameObject,
         });
+        CompleteStep();
     }
 }

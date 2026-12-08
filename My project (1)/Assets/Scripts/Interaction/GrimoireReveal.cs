@@ -152,6 +152,7 @@ public class GrimoireReveal : Interactable
                 closedBook.SetActive(false);
                 openBook.SetActive(true);
                 isOpen = true;
+                CompleteStep();
             }
             yield return null;
         }
@@ -171,6 +172,7 @@ public class GrimoireReveal : Interactable
         }
         hinge.localRotation = open;
         isOpen = true;
+        CompleteStep();
 
         sparks.Play();
         for (float t = 0; t < duration; t += Time.deltaTime)

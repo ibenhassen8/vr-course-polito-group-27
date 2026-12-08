@@ -22,10 +22,22 @@ public abstract class Interactable : MonoBehaviour
     readonly List<bool> originalKeyword = new List<bool>();
     bool highlighted;
 
+    [Header("Percorso del rituale")]
+    [Tooltip("Da quale passo del rituale l'oggetto diventa interattivo (0 = subito).")]
+    [SerializeField] int availableFromStep = 0;
+    [Tooltip("Quale passo completa questo oggetto (-1 = nessuno). Completandolo, il rituale passa al successivo.")]
+    [SerializeField] int completesStep = -1;
+
     public virtual string Prompt => prompt;
 
-    // Un oggetto puo' smettere di essere interattivo (es. un ingrediente gia' raccolto).
-    public virtual bool CanInteract => isActiveAndEnabled;
+    // Interattivo solo se attivo e se il rituale e' arrivato al suo passo.
+    public virtual bool CanInteract => isActiveAndEnabled && RitualProgress.Step >= availableFromStep;
+
+    // Le sottoclassi la chiamano quando il giocatore ha completato il loro passo.
+    protected void CompleteStep()
+    {
+        if (completesStep >= 0) RitualProgress.Reach(completesStep + 1);
+    }
 
     // Il metodo chiamato dal sensore. Ogni sottoclasse decide la propria reazione.
     public abstract void Interact();

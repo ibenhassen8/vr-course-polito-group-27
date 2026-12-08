@@ -118,6 +118,7 @@ public class CauldronBrew : Interactable
         potionMat.SetColor(BaseColorId, endBase);
         potionMat.SetColor(EmissionId, endEmission);
         brewing = false;
+        CompleteStep();
     }
 
     // Copia solo l'aspetto dell'ingrediente raccolto (niente script ne' collider).
