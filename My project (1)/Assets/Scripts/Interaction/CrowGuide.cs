@@ -1,13 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-// INTERACTABLE - Il Corvo, spirito guida.
-// All'inizio dell'esperienza il giocatore si ferma, la vista si gira verso il corvo
-// e il corvo spiega il rituale, una frase alla volta (F per andare avanti piu' in fretta).
-// Finita l'introduzione la vista torna al giocatore, il testo sparisce e il rituale passa
-// al primo obiettivo. Dopo, il corvo non parla piu' (a meno che "Talk After Intro" sia attivo:
-// in quel caso ripete solo l'obiettivo attuale).
 public class CrowGuide : Interactable
 {
     [Header("Introduzione")]
@@ -73,7 +66,7 @@ public class CrowGuide : Interactable
 
     IEnumerator Start()
     {
-        yield return null; // aspetta che tutte le scene e la camera siano pronte
+        yield return null; 
         if (playIntroOnStart) yield return Intro();
         else { introDone = true; CompleteStep(); }
     }
@@ -93,16 +86,11 @@ public class CrowGuide : Interactable
 
         Camera cam = null;
         while ((cam = Camera.main) == null) yield return null;
-
-        // 1. Il giocatore si ferma.
         var stopped = StopPlayer(cam);
-
-        // 2. La vista si gira verso il corvo e si avvicina.
         Transform view = cam.transform;
         Vector3 startPos = view.position;
         Quaternion startRot = view.rotation;
         Vector3 target = LookPoint();
-        // Posizione ravvicinata: dalla parte del giocatore, alla stessa altezza del corvo (un po' sopra).
         Vector3 flat = startPos - target;
         flat.y = 0f;
         if (flat.sqrMagnitude < 0.001f) flat = transform.forward;
@@ -110,8 +98,6 @@ public class CrowGuide : Interactable
         if (closeUpPoint != null) closePos = closeUpPoint.position;
         Quaternion toCrow = Quaternion.LookRotation(target - closePos);
         yield return Move(view, startPos, startRot, closePos, toCrow);
-
-        // 3. Il corvo parla, una frase alla volta.
         foreach (var line in introLines)
         {
             Caw();
@@ -120,8 +106,6 @@ public class CrowGuide : Interactable
             yield return WaitOrSkip(lineHoldTime);
         }
         shown = "";
-
-        // 4. La vista torna dov'era e il giocatore e' di nuovo libero.
         yield return Move(view, view.position, view.rotation, startPos, startRot);
         foreach (var b in stopped) if (b != null) b.enabled = true;
 
@@ -138,7 +122,6 @@ public class CrowGuide : Interactable
             if (playerController.enabled) { playerController.enabled = false; list.Add(playerController); }
             return list;
         }
-        // Ferma solo gli script scritti nel progetto (senza namespace), non quelli di Unity.
         foreach (var mb in cam.transform.root.GetComponentsInChildren<MonoBehaviour>())
         {
             if (mb == null || !mb.enabled || mb == this) continue;
@@ -161,8 +144,6 @@ public class CrowGuide : Interactable
         view.position = toPos;
         view.rotation = toRot;
     }
-
-    // Scrive la frase lettera per lettera; con F la mostra subito intera.
     IEnumerator Type(string line)
     {
         shown = "";
@@ -225,8 +206,6 @@ public class CrowGuide : Interactable
     {
         if (shown.Length > 0 && Time.time > hideAt) shown = "";
         if (shown.Length == 0 || Camera.main == null) return;
-
-        // Mentre parla, il corvo si gira verso il giocatore (solo in orizzontale).
         Vector3 dir = Camera.main.transform.position - transform.position;
         dir.y = 0f;
         if (dir.sqrMagnitude > 0.01f)

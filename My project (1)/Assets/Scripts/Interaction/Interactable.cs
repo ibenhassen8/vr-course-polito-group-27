@@ -1,10 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// CONTRATTO CONDIVISO (base class).
-// Il sensore conosce solo questa classe: non sa se sta guardando un libro, un calderone o un ingrediente.
-// Per aggiungere un nuovo oggetto interattivo basta creare una nuova classe che eredita da Interactable:
-// il codice del sensore non cambia.
 public abstract class Interactable : MonoBehaviour
 {
     [Header("Testo mostrato quando il giocatore guarda l'oggetto")]
@@ -29,11 +25,8 @@ public abstract class Interactable : MonoBehaviour
     [SerializeField] int completesStep = -1;
 
     public virtual string Prompt => prompt;
-
-    // Interattivo solo se attivo e se il rituale e' arrivato al suo passo.
     public virtual bool CanInteract => isActiveAndEnabled && RitualProgress.Step >= availableFromStep;
 
-    // Le sottoclassi la chiamano quando il giocatore ha completato il loro passo.
     protected void CompleteStep()
     {
         if (completesStep >= 0) RitualProgress.Reach(completesStep + 1);
@@ -50,7 +43,7 @@ public abstract class Interactable : MonoBehaviour
         foreach (var r in highlightRenderers)
         {
             if (r == null) continue;
-            foreach (var m in r.materials) // istanze: non modifica i materiali del progetto
+            foreach (var m in r.materials) 
             {
                 highlightMaterials.Add(m);
                 originalKeyword.Add(m.IsKeywordEnabled("_EMISSION"));

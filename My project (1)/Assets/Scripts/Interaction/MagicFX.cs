@@ -1,12 +1,9 @@
 using UnityEngine;
 
-// Piccoli effetti creati da codice (particelle e luce realtime), usati dalle reazioni.
-// Non toccano le luci baked dell'A2.
 public static class MagicFX
 {
     static Texture2D softDot;
 
-    // Texture rotonda e sfumata, cosi' le particelle sono puntini morbidi e non quadrati.
     static Texture2D SoftDot()
     {
         if (softDot != null) return softDot;
@@ -67,8 +64,8 @@ public static class MagicFX
         if (shader != null)
         {
             var mat = new Material(shader);
-            mat.SetFloat("_Surface", 1f);           // Transparent
-            mat.SetFloat("_Blend", 2f);             // Additive
+            mat.SetFloat("_Surface", 1f);           
+            mat.SetFloat("_Blend", 2f);             
             mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
             mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
             mat.SetFloat("_ZWrite", 0f);

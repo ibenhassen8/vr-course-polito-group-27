@@ -2,14 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// INTERACTABLE 1 - Il Grimorio.
-// 1a interazione: il libro chiuso si apre per magia (scintille + luce), poi compare il libro aperto.
-// Interazioni successive: si apre / si chiude la pagina della ricetta a schermo, per leggerla da vicino.
-// L'input arriva sempre dal sensore attraverso il contratto Interactable (nuovo Input System).
-//
-// Due modi per il libro chiuso:
-//  A) "Closed Book" e "Open Book" assegnati: scambio tra due modelli.
-//  B) Nessun libro chiuso: lo script crea una copertina che si ribalta.
 public class GrimoireReveal : Interactable
 {
     [Header("Modo A - scambio tra due modelli")]
@@ -106,9 +98,6 @@ public class GrimoireReveal : Interactable
             else StartCoroutine(OpenThenReveal());
             return;
         }
-
-        // Libro aperto: apre la pagina della ricetta. La chiusura e' gestita in Update,
-        // cosi' funziona anche se nel frattempo il giocatore ha spostato lo sguardo.
         if (!reading)
         {
             reading = true;
@@ -147,7 +136,7 @@ public class GrimoireReveal : Interactable
         {
             float k = t / duration;
             glow.intensity = lightPeak * Mathf.Sin(k * Mathf.PI);
-            if (!isOpen && k >= 0.35f) // al culmine della magia il libro si apre
+            if (!isOpen && k >= 0.35f)
             {
                 closedBook.SetActive(false);
                 openBook.SetActive(true);
@@ -215,8 +204,6 @@ public class GrimoireReveal : Interactable
 
         worldTop = mf.transform.TransformPoint(b.center + upDir * (size[up] * 0.5f + size[s] * 0.3f));
     }
-
-    // La pagina della ricetta, color pergamena, al centro dello schermo.
     void OnGUI()
     {
         if (!reading) return;

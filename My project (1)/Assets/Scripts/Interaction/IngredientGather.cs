@@ -1,9 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// INTERACTABLE - Un ingrediente magico nel bosco (fungo, bacche, piuma...).
-// Reazione: l'ingrediente si solleva ruotando, si rimpicciolisce in una scia di scintille
-// e scompare nella bisaccia dell'apprendista. Poi si puo' gettare nel calderone.
+
 public class IngredientGather : Interactable
 {
     [Header("Ingrediente")]

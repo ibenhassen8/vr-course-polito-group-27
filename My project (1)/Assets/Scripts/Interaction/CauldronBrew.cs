@@ -1,11 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// INTERACTABLE - Il Calderone.
-// Senza ingredienti: un piccolo sbuffo grigio, la pozione non cambia.
-// Con un ingrediente raccolto: l'apprendista lo getta nel calderone (vola dalla sua mano
-// con un arco), la pozione fa uno schizzo e cambia gradualmente nel colore di quell'ingrediente,
-// mentre sale il fumo.
+
 public class CauldronBrew : Interactable
 {
     [Tooltip("Il renderer del liquido (l'oggetto Potion).")]
@@ -69,8 +65,6 @@ public class CauldronBrew : Interactable
     IEnumerator ThrowAndBrew(IngredientPouch.Item item)
     {
         brewing = true;
-
-        // 1. L'ingrediente vola dalla mano dell'apprendista al centro del calderone.
         Vector3 target = (potion != null ? potion.bounds.center : transform.position + smokeOffset);
         var cam = Camera.main;
         Vector3 from = cam != null
@@ -91,8 +85,6 @@ public class CauldronBrew : Interactable
             }
             Destroy(flying);
         }
-
-        // 2. Schizzo e fumo del colore dell'ingrediente.
         Color c = item.color;
         var splash = MagicFX.CreateBurst(transform, transform.InverseTransformPoint(target), c, 50, 1.2f, 0.8f, 0.04f, 0.6f);
         splash.transform.localScale = InverseScale();
@@ -103,7 +95,6 @@ public class CauldronBrew : Interactable
         smoke.Play();
         Destroy(smoke.gameObject, 4f);
 
-        // 3. La pozione cambia colore gradualmente.
         Color startBase = potionMat.GetColor(BaseColorId);
         Color startEmission = potionMat.GetColor(EmissionId);
         Color endBase = c * 0.25f; endBase.a = 1f;
@@ -120,8 +111,6 @@ public class CauldronBrew : Interactable
         brewing = false;
         CompleteStep();
     }
-
-    // Copia solo l'aspetto dell'ingrediente raccolto (niente script ne' collider).
     GameObject MakeFlyingCopy(GameObject source)
     {
         if (source == null) return null;

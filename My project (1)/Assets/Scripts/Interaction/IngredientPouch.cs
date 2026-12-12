@@ -1,16 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// La "bisaccia" dell'apprendista: tiene gli ingredienti raccolti nel bosco.
-// Non e' un Interactable: e' solo un piccolo contenitore di dati condiviso
-// tra chi raccoglie (IngredientGather) e chi usa (CauldronBrew).
 public static class IngredientPouch
 {
     public class Item
     {
         public string name;
         public Color color;
-        public GameObject source; // l'oggetto raccolto (nascosto), usato come modello da lanciare
+        public GameObject source; 
     }
 
     static readonly List<Item> items = new List<Item>();
@@ -28,7 +25,6 @@ public static class IngredientPouch
         return first;
     }
 
-    // Svuota la bisaccia a ogni avvio del Play (utile in Editor con "Enter Play Mode" veloce).
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => items.Clear();
 }

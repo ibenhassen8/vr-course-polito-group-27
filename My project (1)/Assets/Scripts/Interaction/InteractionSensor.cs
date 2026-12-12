@@ -1,10 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// SENSE + SIGNAL + INVOKE.
-// Lancia un raggio dal centro della camera; se colpisce un Interactable lo illumina,
-// mostra il prompt e, alla pressione del tasto (nuovo Input System), chiama Interact().
-// Lavora solo con il contratto Interactable: nessun controllo sul tipo, sui tag o sui nomi.
 public class InteractionSensor : MonoBehaviour
 {
     [Tooltip("Camera da cui parte il raggio. Se vuota usa Camera.main (quella del Player).")]
@@ -17,9 +13,8 @@ public class InteractionSensor : MonoBehaviour
     [SerializeField] string interactKey = "f";
     InputAction interactAction;
 
-    // Il tasto scelto, in maiuscolo, per i testi a schermo (es. "F").
+ 
     public static string KeyLabel { get; private set; } = "F";
-    // Vero nel fotogramma in cui il giocatore preme il tasto di interazione.
     public static bool PressedThisFrame => pressedFrame == Time.frameCount;
     static int pressedFrame = -1;
 
@@ -53,7 +48,7 @@ public class InteractionSensor : MonoBehaviour
 
         Interactable found = null;
         var ray = new Ray(cam.transform.position, cam.transform.forward);
-        Transform self = cam.transform.root; // il Player e tutto quello che porta con se' (es. una lanterna)
+        Transform self = cam.transform.root; 
 
         // Prende il primo oggetto colpito che NON appartiene al giocatore.
         int n = Physics.RaycastNonAlloc(ray, hits, range, layers, QueryTriggerInteraction.Collide);
@@ -87,8 +82,6 @@ public class InteractionSensor : MonoBehaviour
         if (current != null && current.CanInteract)
             current.Interact();
     }
-
-    // Mirino al centro dello schermo + prompt solo quando si punta un oggetto interattivo.
     void OnGUI()
     {
         if (promptStyle == null)

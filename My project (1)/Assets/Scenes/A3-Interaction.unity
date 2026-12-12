@@ -202,7 +202,7 @@ MonoBehaviour:
   - Apri il Grimorio sul leggio
   - Trova la Piuma di Gufo nel bosco
   - Getta la piuma nel calderone
-  - Il rituale e' iniziato. Il bosco ti ascolta.
+  - "Il rituale \xE8 iniziato. Il bosco ti ascolta."
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

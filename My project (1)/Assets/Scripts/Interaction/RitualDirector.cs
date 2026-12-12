@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// Mettetelo su "Interaction System" (scena A3-Interaction).
-// Mostra in alto a sinistra l'obiettivo del passo attuale del rituale.
-// Il testo di ogni passo si cambia dall'Inspector.
 public class RitualDirector : MonoBehaviour
 {
     [Tooltip("Un obiettivo per ogni passo. Il passo 0 e' l'introduzione del corvo (vuoto = nessun testo).")]
