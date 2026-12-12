@@ -17,7 +17,6 @@ Blending a fairytale, mysterious, and slightly eerie tone, the experience altern
 ## Documento A0
 [LINK Concept](https://docs.google.com/document/d/1ZH_OmsGo6RZMYgo-krfmaInTpPxGHdJSctzhfD9dx5Y/edit?usp=sharing)
 
----
 
 ## Concept & Gameplay Loop
 Each spell follows a core three step loop:
@@ -32,7 +31,7 @@ The player always starts from the central clearing and returns to the bookstand.
 - **Part 3 — Rain Spell:** Summons rain, causing new ingredients to sprout.
 - **Final Part: Initiation Portal:** With the last page of the Grimoire torn into riddles and guided by the crow, the player gathers the final ingredients across the fully unlocked forest, completes the brew, clears the fog, and steps through the glowing portal to become a witch.
 
----
+
 
 ## Environment, Lighting & Atmosphere
 - **Visual Style:** Semi-realistic night forest under moonlight, wrapped in a light fog, with a few stylized magical touches (glowing ingredients, sparkles, the potion's light)
@@ -41,7 +40,6 @@ The player always starts from the central clearing and returns to the bookstand.
 - **Diegetic Guidance:** Magical ingredients emit a subtle glow and distinct sound cues so players can navigate in the dark without an intrusive UI.
 - **3D Spatial Audio:** Layered ambient sounds (rustling leaves, wind, creaking wood, owls, flowing water), magical feedback (crystalline chimes, dark hisses from cauldron smoke), and an evolving soundscape (fireflies, rain).
 
----
 
 ## Assignment 2: Environment & Lighting
 This milestone replaces the **A1 blockout** with real, textured modular assets configured as prefabs and lit with **baked lighting** across two dedicated scenes:
@@ -58,22 +56,19 @@ This milestone replaces the **A1 blockout** with real, textured modular assets c
 All the references for the environment (top-down map, mood images and the visual choices we derived from them) are in the [`References/`](References/) folder. Start from [`References/01_mappa_annotata.png`](References/01_mappa_annotata.png).
 
 ### External Assets
-- **Cauldron** (cauldron): https://skfb.ly/oouzP — [author], [license]
-- **Footbridge** (bridge over the stream): https://skfb.ly/6CCxB — [author], [license]
-- **Tree** (forest, Terrain tree tool): https://skfb.ly/6WMUp — [author], [license]
-- **Open Antique Book** (grimoire, open): [link] — [author], [license]
-- **Grimoire** (grimoire, closed): [link] — [author], [license]
-- **Lamppost** (lamppost): [link] — [author], [license]
-- **Crow** (crow guide): [link] — [author], [license]
-- **Bird feathers** (owl feather ingredient): [link] — [author], [license]
-- **Bookstand** (lectern): [link] — [author], [license]
-
+- **Cauldron** (cauldron): https://skfb.ly/oouzP
+- **Footbridge** (bridge over the stream): https://skfb.ly/6CCxB
+- **Tree** (forest, Terrain tree tool): https://skfb.ly/6WMUp
+- **Grimoire** (grimoire): https://sketchfab.com/3d-models/grimoire-in-purple-leather-c838488d18fd49debeead502c43be615
+- **Lamppost** (lamppost): https://sketchfab.com/3d-models/medieval-lamp-post-f37c2d78653744349e4e09ca2f5480ae
+- **Crow** (crow guide): https://sketchfab.com/3d-models/game-ready-crow-7f41fdc16ea3442788355809271cc50d
+- **Bird feathers** (owl feather ingredient): https://sketchfab.com/3d-models/bird-feathers-atlas-3251932626ff424889c2a1c9479e1e13
+- **Bookstand** (lectern): https://sketchfab.com/3d-models/book-stand-fb784262748d414fa1ff882a871a5af8
 ### Tools
 - `Assets/Editor/MaskMapPacker.cs`: channel packing for URP Lit (R = Metallic, G = Ambient Occlusion, A = Smoothness, with roughness inverted). Written with the help of an AI assistant.
 - `Assets/Editor/AlphaCombiner.cs`: merges a color map and an alpha map into one RGBA texture. Written with the help of an AI assistant.
 - The grimoire's base color texture was edited to write the recipe on the pages.
 
----
 
 ## Assignment 3: Interaction
 
