@@ -2,7 +2,7 @@
 
 # Ritual — VR Experience
 
-## Project Overview
+## Project Overview.
 **Ritual** is a first-person immersive VR experience in which the player takes on the role of a young apprentice witch alone in an ancient forest, brewing her first spells to complete her initiation trial.
 
 Blending a fairytale, mysterious, and slightly eerie tone, the experience alternates between contemplative exploration and the satisfaction of crafting spells.
