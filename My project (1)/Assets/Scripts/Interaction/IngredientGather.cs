@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-
 public class IngredientGather : Interactable
 {
     [Header("Ingrediente")]
@@ -25,6 +24,7 @@ public class IngredientGather : Interactable
         if (gathered) return;
         gathered = true;
         SetHighlighted(false);
+        PlaySound();
         StartCoroutine(Gather());
     }
 
@@ -49,7 +49,6 @@ public class IngredientGather : Interactable
             yield return null;
         }
 
-        // Rimette forma e scala originali (servono quando verra' lanciato nel calderone), poi lo nasconde.
         transform.SetPositionAndRotation(start, startRot);
         transform.localScale = startScale;
         gameObject.SetActive(false);

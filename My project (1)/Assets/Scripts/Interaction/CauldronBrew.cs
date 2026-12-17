@@ -1,9 +1,17 @@
 using System.Collections;
 using UnityEngine;
-
+using UnityEngine.Events;
 
 public class CauldronBrew : Interactable
 {
+    [Header("Suono a vuoto")]
+    [Tooltip("Suono quando il calderone sbuffa senza ingredienti.")]
+    [SerializeField] AudioClip emptySound;
+
+    [Header("Quando la pozione e' pronta")]
+    [Tooltip("Cosa succede dopo lo schizzo: fisica (boccette) e animazione finale.")]
+    [SerializeField] UnityEvent onBrewed = new UnityEvent();
+
     [Tooltip("Il renderer del liquido (l'oggetto Potion).")]
     [SerializeField] Renderer potion;
     [SerializeField] float emissionIntensity = 2f;
@@ -52,10 +60,10 @@ public class CauldronBrew : Interactable
         var item = IngredientPouch.Take();
         if (item == null)
         {
-            // Nessun ingrediente: il calderone sbuffa a vuoto.
             var puff = MagicFX.CreateBurst(transform, smokeOffset, new Color(0.5f, 0.5f, 0.5f), 12, 0.3f, 1.2f, 0.15f, -0.05f);
             puff.Play();
             Destroy(puff.gameObject, 2f);
+            PlaySound(emptySound != null ? emptySound : interactSound);
             return;
         }
 
@@ -65,6 +73,7 @@ public class CauldronBrew : Interactable
     IEnumerator ThrowAndBrew(IngredientPouch.Item item)
     {
         brewing = true;
+
         Vector3 target = (potion != null ? potion.bounds.center : transform.position + smokeOffset);
         var cam = Camera.main;
         Vector3 from = cam != null
@@ -85,11 +94,14 @@ public class CauldronBrew : Interactable
             }
             Destroy(flying);
         }
+
         Color c = item.color;
         var splash = MagicFX.CreateBurst(transform, transform.InverseTransformPoint(target), c, 50, 1.2f, 0.8f, 0.04f, 0.6f);
         splash.transform.localScale = InverseScale();
         splash.Play();
         Destroy(splash.gameObject, 2f);
+        PlaySound();
+        onBrewed.Invoke();
 
         var smoke = MagicFX.CreateBurst(transform, smokeOffset, c, 40, 0.6f, 2.5f, 0.25f, -0.05f);
         smoke.Play();
@@ -111,6 +123,7 @@ public class CauldronBrew : Interactable
         brewing = false;
         CompleteStep();
     }
+
     GameObject MakeFlyingCopy(GameObject source)
     {
         if (source == null) return null;

@@ -1,10 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+
 public class CrowGuide : Interactable
 {
     [Header("Introduzione")]
     [SerializeField] bool playIntroOnStart = true;
+    [Tooltip("Animator dell'arrivo in volo. Se c'e', l'introduzione parte quando il corvo e' atterrato.")]
+    [SerializeField] Animator arrival;
+    [SerializeField] string perchedState = "Perched";
+    [Tooltip("Animator del modello del corvo (ali). Quando atterra riceve il trigger Land.")]
+    [SerializeField] Animator wings;
+    [SerializeField] string landTrigger = "Land";
     [TextArea(2, 4)]
     [SerializeField] string[] introLines =
     {
@@ -41,13 +48,9 @@ public class CrowGuide : Interactable
     [SerializeField] float hopTime = 0.35f;
     [SerializeField] float turnSpeed = 6f;
 
-    [Header("Suono (facoltativo)")]
-    [SerializeField] AudioClip cawSound;
-
     bool introPlaying, introDone, hopping;
     string shown = "";
     float hideAt = float.MaxValue;
-    AudioSource audioSource;
     Coroutine speaking;
     GUIStyle nameStyle, textStyle, hintStyle;
 
@@ -56,19 +59,40 @@ public class CrowGuide : Interactable
     protected override void Awake()
     {
         base.Awake();
-        if (cawSound != null)
-        {
-            audioSource = gameObject.AddComponent<AudioSource>();
-            audioSource.spatialBlend = 1f;
-            audioSource.playOnAwake = false;
-        }
     }
 
     IEnumerator Start()
     {
-        yield return null; 
-        if (playIntroOnStart) yield return Intro();
-        else { introDone = true; CompleteStep(); }
+        yield return null;
+        List<Behaviour> stopped = null;
+        Vector3 startPos = Vector3.zero;
+        Quaternion startRot = Quaternion.identity;
+
+        if (arrival != null)
+        {
+            Camera cam = null;
+            while ((cam = Camera.main) == null) yield return null;
+            stopped = StopPlayer(cam);
+            Transform view = cam.transform;
+            startPos = view.position;
+            startRot = view.rotation;
+            Caw();
+            while (!arrival.GetCurrentAnimatorStateInfo(0).IsName(perchedState))
+            {
+                Quaternion look = Quaternion.LookRotation(LookPoint() - view.position);
+                view.rotation = Quaternion.Slerp(view.rotation, look, Time.deltaTime * 4f);
+                yield return null;
+            }
+            if (wings != null) wings.SetTrigger(landTrigger);
+        }
+
+        if (playIntroOnStart) yield return Intro(stopped, startPos, startRot);
+        else
+        {
+            if (stopped != null) foreach (var b in stopped) if (b != null) b.enabled = true;
+            introDone = true;
+            CompleteStep();
+        }
     }
 
     public override void Interact()
@@ -80,16 +104,20 @@ public class CrowGuide : Interactable
         Caw();
     }
 
-    IEnumerator Intro()
+    IEnumerator Intro(List<Behaviour> stopped, Vector3 startPos, Quaternion startRot)
     {
         introPlaying = true;
 
         Camera cam = null;
         while ((cam = Camera.main) == null) yield return null;
-        var stopped = StopPlayer(cam);
         Transform view = cam.transform;
-        Vector3 startPos = view.position;
-        Quaternion startRot = view.rotation;
+
+        if (stopped == null)
+        {
+            stopped = StopPlayer(cam);
+            startPos = view.position;
+            startRot = view.rotation;
+        }
         Vector3 target = LookPoint();
         Vector3 flat = startPos - target;
         flat.y = 0f;
@@ -97,7 +125,8 @@ public class CrowGuide : Interactable
         Vector3 closePos = target + flat.normalized * closeUpDistance + Vector3.up * closeUpHeight;
         if (closeUpPoint != null) closePos = closeUpPoint.position;
         Quaternion toCrow = Quaternion.LookRotation(target - closePos);
-        yield return Move(view, startPos, startRot, closePos, toCrow);
+        yield return Move(view, view.position, view.rotation, closePos, toCrow);
+
         foreach (var line in introLines)
         {
             Caw();
@@ -106,6 +135,7 @@ public class CrowGuide : Interactable
             yield return WaitOrSkip(lineHoldTime);
         }
         shown = "";
+
         yield return Move(view, view.position, view.rotation, startPos, startRot);
         foreach (var b in stopped) if (b != null) b.enabled = true;
 
@@ -144,6 +174,7 @@ public class CrowGuide : Interactable
         view.position = toPos;
         view.rotation = toRot;
     }
+
     IEnumerator Type(string line)
     {
         shown = "";
@@ -186,7 +217,7 @@ public class CrowGuide : Interactable
 
     void Caw()
     {
-        if (audioSource != null && cawSound != null) audioSource.PlayOneShot(cawSound);
+        PlaySound();
     }
 
     IEnumerator Hop()
@@ -206,6 +237,7 @@ public class CrowGuide : Interactable
     {
         if (shown.Length > 0 && Time.time > hideAt) shown = "";
         if (shown.Length == 0 || Camera.main == null) return;
+
         Vector3 dir = Camera.main.transform.position - transform.position;
         dir.y = 0f;
         if (dir.sqrMagnitude > 0.01f)

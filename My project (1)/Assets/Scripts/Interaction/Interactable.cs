@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public abstract class Interactable : MonoBehaviour
 {
@@ -24,7 +25,20 @@ public abstract class Interactable : MonoBehaviour
     [Tooltip("Quale passo completa questo oggetto (-1 = nessuno). Completandolo, il rituale passa al successivo.")]
     [SerializeField] int completesStep = -1;
 
+    [Header("Suono")]
+    [Tooltip("Suono principale dell'interazione.")]
+    [SerializeField] protected AudioClip interactSound;
+    [Tooltip("Gruppo del Mixer (SFX).")]
+    [SerializeField] protected AudioMixerGroup soundGroup;
+    [SerializeField, Range(0f, 1f)] protected float soundVolume = 1f;
+
     public virtual string Prompt => prompt;
+
+    protected void PlaySound(AudioClip clip = null)
+    {
+        SoundFX.Play(clip != null ? clip : interactSound, transform.position, soundGroup, soundVolume);
+    }
+
     public virtual bool CanInteract => isActiveAndEnabled && RitualProgress.Step >= availableFromStep;
 
     protected void CompleteStep()
@@ -32,7 +46,6 @@ public abstract class Interactable : MonoBehaviour
         if (completesStep >= 0) RitualProgress.Reach(completesStep + 1);
     }
 
-    // Il metodo chiamato dal sensore. Ogni sottoclasse decide la propria reazione.
     public abstract void Interact();
 
     protected virtual void Awake()
@@ -43,7 +56,7 @@ public abstract class Interactable : MonoBehaviour
         foreach (var r in highlightRenderers)
         {
             if (r == null) continue;
-            foreach (var m in r.materials) 
+            foreach (var m in r.materials) // istanze: non modifica i materiali del progetto
             {
                 highlightMaterials.Add(m);
                 originalKeyword.Add(m.IsKeywordEnabled("_EMISSION"));
@@ -52,7 +65,6 @@ public abstract class Interactable : MonoBehaviour
         }
     }
 
-    // Chiamato dal sensore quando il giocatore inizia o smette di puntare l'oggetto.
     public void SetHighlighted(bool on)
     {
         if (highlighted == on) return;

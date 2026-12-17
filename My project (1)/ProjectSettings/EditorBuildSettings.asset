@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/A3-Interaction.unity
     guid: 133b88f9ffaf84eb2aa6318a460ee60f
+  - enabled: 1
+    path: Assets/Scenes/A4-Feedback.unity
+    guid: 6b6477687fd7e44738c2abbe913f118a
   m_configObjects: {}

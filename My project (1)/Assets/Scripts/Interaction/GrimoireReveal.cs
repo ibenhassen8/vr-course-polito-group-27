@@ -4,6 +4,10 @@ using UnityEngine.InputSystem;
 
 public class GrimoireReveal : Interactable
 {
+    [Header("Suono pagina")]
+    [Tooltip("Suono quando si apre la pagina della ricetta. Se vuoto usa il suono principale.")]
+    [SerializeField] AudioClip pageSound;
+
     [Header("Modo A - scambio tra due modelli")]
     [Tooltip("Il modello del libro chiuso (figlio di questo oggetto).")]
     [SerializeField] GameObject closedBook;
@@ -98,10 +102,12 @@ public class GrimoireReveal : Interactable
             else StartCoroutine(OpenThenReveal());
             return;
         }
+
         if (!reading)
         {
             reading = true;
             openedFrame = Time.frameCount;
+            PlaySound(pageSound);
         }
     }
 
@@ -131,12 +137,13 @@ public class GrimoireReveal : Interactable
     IEnumerator SwapThenReveal()
     {
         playing = true;
+        PlaySound();
         sparks.Play();
         for (float t = 0; t < duration; t += Time.deltaTime)
         {
             float k = t / duration;
             glow.intensity = lightPeak * Mathf.Sin(k * Mathf.PI);
-            if (!isOpen && k >= 0.35f)
+            if (!isOpen && k >= 0.35f) // al culmine della magia il libro si apre
             {
                 closedBook.SetActive(false);
                 openBook.SetActive(true);
@@ -152,6 +159,7 @@ public class GrimoireReveal : Interactable
     IEnumerator OpenThenReveal()
     {
         playing = true;
+        PlaySound();
         Quaternion closed = hinge.localRotation;
         Quaternion open = closed * Quaternion.AngleAxis(openAngle, hingeAxis);
         for (float t = 0; t < openTime; t += Time.deltaTime)
@@ -204,6 +212,7 @@ public class GrimoireReveal : Interactable
 
         worldTop = mf.transform.TransformPoint(b.center + upDir * (size[up] * 0.5f + size[s] * 0.3f));
     }
+
     void OnGUI()
     {
         if (!reading) return;
