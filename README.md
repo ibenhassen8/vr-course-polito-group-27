@@ -64,6 +64,18 @@ All the references for the environment (top-down map, mood images and the visual
 - **Crow** (crow guide): https://sketchfab.com/3d-models/game-ready-crow-7f41fdc16ea3442788355809271cc50d
 - **Bird feathers** (owl feather ingredient): https://sketchfab.com/3d-models/bird-feathers-atlas-3251932626ff424889c2a1c9479e1e13
 - **Bookstand** (lectern): https://sketchfab.com/3d-models/book-stand-fb784262748d414fa1ff882a871a5af8
+**Sound effects and music** (Pixabay — Pixabay Content License)
+- **Crow caw** (crow intro): LINK
+- **Book open** (Grimoire): LINK
+- **Magic chime** (feather pickup): LINK
+- **Potion splash** (cauldron): LINK
+- **Smoke puff** (empty cauldron): LINK
+- **Glass bottle clink** (bottles): LINK
+- **Night forest ambience**: LINK
+- **River stream**: LINK
+- **Campfire crackling**: LINK
+- **Owl hoot**: LINK
+- **Music** (intro loop): LINK
 ### Tools
 - `Assets/Editor/MaskMapPacker.cs`: channel packing for URP Lit (R = Metallic, G = Ambient Occlusion, A = Smoothness, with roughness inverted). Written with the help of an AI assistant.
 - `Assets/Editor/AlphaCombiner.cs`: merges a color map and an alpha map into one RGBA texture. Written with the help of an AI assistant.
@@ -96,3 +108,43 @@ All the references for the environment (top-down map, mood images and the visual
 - Interaction input uses the new Input System (`InputAction` in `InteractionSensor`). *Active Input Handling* is set to **Both** only because the first-person controller from A1/A2 still reads the old Input Manager.
 - The project is developed as a desktop first-person prototype; the VR version described in the concept is planned for later milestones.
 - All interaction scripts are in `Assets/Scripts/Interaction`.
+
+## Assignment 4: Responsive Feedback
+
+**Scene to open:** `Assets/Scenes/A4-Feedback.unity`
+**Built on:** A3 scene (a copy of `A3-Interaction`, which still loads `A2-Environment` and `A2-Lighting`). Added: a sound on every interaction, an Audio Mixer with ambience, object sounds and music, a physics reaction on the cauldron, and an animated arrival of the crow at the start of the ritual.
+
+### Audio on interactions
+| Interaction (object) | Sound | Mixer group |
+| --- | --- | --- |
+| `crowrigconjay` (Crow) | Crow caw at the start and on every line of the introduction | SFX |
+| `Book` (Grimoire) | Magic page sound when the book opens, page sound when the recipe is opened up close | SFX |
+| `Feathers` (Owl feather) | Soft magic chime when the feather is gathered | SFX |
+| `Cauldron (1)` | Splash and bubbling when the feather is thrown in; a short puff when the pouch is empty | SFX |
+
+All interaction sounds are played by the shared base class `Interactable` (`PlaySound`), through `SoundFX`, which routes every one-shot to a mixer group.
+
+### Physics behavior
+- **What it is:** when the feather falls into the cauldron, a magic shockwave pushes away five potion bottles standing around it; they fly, fall on the ground, roll and clink (`ImpactSound`, louder for harder hits).
+- **Where it lives:** `Bottles` (Bottle_1 … Bottle_5, each with Rigidbody + CapsuleCollider) and `CauldronShockwave`, next to the cauldron in `A2-Environment`. The bottles are kinematic until the shockwave hits them (`AddExplosionForce`).
+- **Linked to an interaction?** Yes: the cauldron (`CauldronBrew` → `On Brewed` event → `CauldronShockwave.Trigger`).
+- **How to see it:** press Play, listen to the crow, open the Grimoire, gather the glowing feather in the forest and throw it into the cauldron with **F**.
+
+### Sequenced animation (at least two chained steps)
+- **What it is:** the crow arrives flying and lands on the lamppost; only when it has landed does its introduction start.
+- **Steps, in order:** 1. `1_FlyIn` — the crow flies in from far away to just above the lamppost. 2. `2_Land` — it drops onto the lamppost with a small bounce. 3. `3_Perched` — it stays still, and `CrowGuide` starts speaking.
+- **Built with:** Animator state machine (`CrowArrival`, three clips keyframed in the Animation window, chained with exit-time transitions). The wing flapping during the flight comes from the crow model's own clip (`CrowWings` Animator, switched off by a `Land` trigger when the crow lands).
+- **Linked to an interaction?** No, it plays by itself at the start, and it opens the ritual (the crow guide starts when the `3_Perched` state is reached).
+- **How to see it:** press Play: the view follows the crow while it flies in and lands.
+
+### Soundscape
+- **Audio Mixer asset:** `Assets/Audio/RitualMixer.mixer`
+- **Groups:** SFX, Music, Ambience (under Master)
+- **Ambience:** `Ambient_Forest`, a 2D night-forest loop (wind and leaves) that plays everywhere
+- **Object sound effects (beyond interactions):** `SFX_River` (3D water loop near the bridge), `SFX_Fire` (3D fire crackle under the cauldron), `Owls` (owl hoots from random points around the clearing every 10–25 s), the bottles clinking when they hit the ground; `Music` plays a soft loop on the Music group
+- **Snapshots (optional):** none
+
+### Notes for the reviewer
+- Controls: WASD + mouse, **F** or left click to interact. The ritual order is Crow → Grimoire → Owl feather → Cauldron.
+- The bottles were created with a small editor tool (written with the help of an AI assistant); the physics itself is Unity's (Rigidbody, colliders, explosion force).
+- Sound effects and music: see the External Assets section.
