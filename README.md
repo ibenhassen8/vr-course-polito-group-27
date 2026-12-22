@@ -64,18 +64,6 @@ All the references for the environment (top-down map, mood images and the visual
 - **Crow** (crow guide): https://sketchfab.com/3d-models/game-ready-crow-7f41fdc16ea3442788355809271cc50d
 - **Bird feathers** (owl feather ingredient): https://sketchfab.com/3d-models/bird-feathers-atlas-3251932626ff424889c2a1c9479e1e13
 - **Bookstand** (lectern): https://sketchfab.com/3d-models/book-stand-fb784262748d414fa1ff882a871a5af8
-**Sound effects and music** (Pixabay — Pixabay Content License)
-- **Crow caw** (crow intro): LINK
-- **Book open** (Grimoire): LINK
-- **Magic chime** (feather pickup): LINK
-- **Potion splash** (cauldron): LINK
-- **Smoke puff** (empty cauldron): LINK
-- **Glass bottle clink** (bottles): LINK
-- **Night forest ambience**: LINK
-- **River stream**: LINK
-- **Campfire crackling**: LINK
-- **Owl hoot**: LINK
-- **Music** (intro loop): LINK
 ### Tools
 - `Assets/Editor/MaskMapPacker.cs`: channel packing for URP Lit (R = Metallic, G = Ambient Occlusion, A = Smoothness, with roughness inverted). Written with the help of an AI assistant.
 - `Assets/Editor/AlphaCombiner.cs`: merges a color map and an alpha map into one RGBA texture. Written with the help of an AI assistant.
@@ -147,4 +135,4 @@ All interaction sounds are played by the shared base class `Interactable` (`Play
 ### Notes for the reviewer
 - Controls: WASD + mouse, **F** or left click to interact. The ritual order is Crow → Grimoire → Owl feather → Cauldron.
 - The bottles were created with a small editor tool (written with the help of an AI assistant); the physics itself is Unity's (Rigidbody, colliders, explosion force).
-- Sound effects and music: see the External Assets section.
+- Sound effects and music is from pixabay
